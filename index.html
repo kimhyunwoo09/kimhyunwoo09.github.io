@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -11,283 +10,278 @@
 
     <style>
         body {
-            background-color: #ffffff;
-            color: #212529;
+            background: #f4f6fb;
+            color: #1f2937;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             line-height: 1.7;
         }
 
         .portfolio {
-            max-width: 850px;
+            max-width: 920px;
         }
 
-        header {
-            padding: 80px 0 40px;
+        .section-card {
+            background: #ffffff;
+            border: 1px solid #e9edf5;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
         }
 
-        header h1 {
-            font-size: clamp(2rem, 6vw, 2.8rem);
-            font-weight: 700;
+        .hero-card {
+            background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+            border: 1px solid #e9edf5;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+        }
+
+        .hero-title {
+            font-size: clamp(2.1rem, 5vw, 3.1rem);
+            font-weight: 800;
             letter-spacing: -1.5px;
+            margin-bottom: 8px;
         }
 
-        h2 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            letter-spacing: -0.5px;
+        .hero-sub {
+            color: #6b7280;
+            margin-bottom: 0.25rem;
         }
 
         .social-link {
-            color: #495057;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             text-decoration: none;
-            transition: color 0.2s;
+            color: #374151;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s ease;
         }
 
         .social-link:hover {
-            color: #000000;
+            background: #eef2ff;
+            color: #111827;
         }
 
-        .year {
-            color: #6c757d;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 10px;
+        .section-title {
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: -0.7px;
+            margin-bottom: 1.5rem;
         }
 
-        .achievement {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 14px 0;
-            border-bottom: 1px solid #eeeeee;
+        .year-block + .year-block {
+            margin-top: 2rem;
+        }
+
+        .year-label {
+            display: inline-block;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #31456a;
+            background: #e8eefc;
+            border: 1px solid #d8e3fb;
+            padding: 8px 14px;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-item {
+            background: #fbfcff;
+            border: 1px solid #edf1f7;
+            border-radius: 16px;
+            padding: 18px 20px;
+        }
+
+        .achievement-item + .achievement-item {
+            margin-top: 12px;
         }
 
         .achievement-name {
-            font-weight: 500;
+            font-weight: 700;
+            font-size: 1.08rem;
+            color: #111827;
         }
 
-        .achievement-info {
-            color: #6c757d;
-            font-size: 0.85rem;
+        .achievement-team {
+            color: #6b7280;
+            font-size: 0.92rem;
+            margin-top: 2px;
         }
 
-        .achievement-date {
-            color: #6c757d;
-            font-size: 0.85rem;
-            white-space: nowrap;
-        }
-
-        .rank {
-            min-width: 45px;
+        .achievement-meta {
             text-align: right;
-            font-weight: 600;
+            min-width: 110px;
         }
 
-        .education-item {
-            padding: 12px 0;
+        .date-text {
+            color: #6b7280;
+            font-size: 0.92rem;
+            margin-bottom: 6px;
         }
 
-        .education-item a {
-            color: #212529;
+        .rank-badge {
+            display: inline-block;
+            background: #111827;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+
+        .education-item + .education-item {
+            margin-top: 18px;
+        }
+
+        .education-link,
+        .education-title {
+            font-weight: 700;
+            color: #111827;
             text-decoration: none;
         }
 
-        .education-item a:hover {
+        .education-link:hover {
             text-decoration: underline;
         }
 
-        section {
-            padding: 30px 0;
+        .education-date {
+            color: #6b7280;
+            font-size: 0.95rem;
+            margin-top: 2px;
         }
 
-        hr {
-            border-color: #dee2e6;
-            opacity: 1;
-            margin: 0;
-        }
-
-        footer {
-            padding: 35px 0;
-            color: #6c757d;
-            font-size: 0.85rem;
+        .footer-text {
+            color: #6b7280;
+            font-size: 0.9rem;
         }
 
         @media (max-width: 576px) {
-            header {
-                padding: 50px 0 30px;
+            .achievement-item {
+                padding: 16px;
             }
 
-            .achievement {
-                gap: 10px;
-            }
-
-            .achievement-date {
-                font-size: 0.75rem;
-            }
-
-            .achievement-name {
-                font-size: 0.9rem;
-            }
-
-            .rank {
-                min-width: 35px;
-                font-size: 0.9rem;
+            .achievement-meta {
+                text-align: left;
+                min-width: auto;
+                margin-top: 12px;
             }
         }
     </style>
 </head>
-
 <body>
 
-    <main class="container portfolio px-4">
+    <main class="container portfolio py-4 py-md-5">
 
-        <header class="text-center">
+        <section class="hero-card text-center p-4 p-md-5 mb-4">
+            <h1 class="hero-title">KIM HYUNWOO</h1>
+            <p class="hero-sub">Seoul IT High School</p>
+            <p class="hero-sub mb-4">Web Security &amp; CTF</p>
 
-            <h1 class="mb-2">KIM HYUNWOO</h1>
-
-            <p class="text-secondary mb-1">
-                Seoul IT High School
-            </p>
-
-            <p class="text-secondary mb-4">
-                Web Security &amp; CTF
-            </p>
-
-            <div class="d-flex justify-content-center gap-4">
-
-                <a class="social-link"
-                   href="https://github.com/kimhyunwoo09"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    <i class="bi bi-github me-1"></i>
-                    GitHub
+            <div class="d-flex justify-content-center flex-wrap gap-2 gap-md-3">
+                <a class="social-link" href="https://github.com/kimhyunwoo09" target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-github"></i>
+                    <span>GitHub</span>
                 </a>
-
-                <a class="social-link"
-                   href="mailto:shadowus3rx@gmail.com">
-                    <i class="bi bi-envelope me-1"></i>
-                    Contact
+                <a class="social-link" href="mailto:shadowus3rx@gmail.com">
+                    <i class="bi bi-envelope"></i>
+                    <span>Contact</span>
                 </a>
-
             </div>
-
-        </header>
-
-        <hr>
-
-        <section id="ctf">
-
-            <h2 class="mb-4">CTF Achievements</h2>
-
-            <div class="year">2026</div>
-
-            <div class="achievement">
-                <div class="flex-grow-1">
-                    <div class="achievement-name">
-                        Whitehat 2026
-                    </div>
-                    <div class="achievement-info">
-                        Team Seouligo
-                    </div>
-                </div>
-                <div class="achievement-date">11/30</div>
-                <div class="rank">6th</div>
-            </div>
-
-            <div class="achievement">
-                <div class="flex-grow-1">
-                    <div class="achievement-name">
-                        Cyber Guardians CMX 2026
-                    </div>
-                    <div class="achievement-info">
-                        Team Seouligo
-                    </div>
-                </div>
-                <div class="achievement-date">10/25</div>
-                <div class="rank">10th</div>
-            </div>
-
-            <div class="achievement">
-                <div class="flex-grow-1">
-                    <div class="achievement-name">
-                        CossCTF
-                    </div>
-                    <div class="achievement-info">
-                        Team 서울아이고
-                    </div>
-                </div>
-                <div class="achievement-date">09/10</div>
-                <div class="rank">9th</div>
-            </div>
-
-            <div class="year mt-4">2025</div>
-
-            <div class="achievement border-0">
-                <div class="flex-grow-1">
-                    <div class="achievement-name">
-                        CyberGuardians 2025
-                    </div>
-                    <div class="achievement-info">
-                        Team R.I.A.M
-                    </div>
-                </div>
-                <div class="rank">10th</div>
-            </div>
-
         </section>
 
-        <hr>
+        <section class="section-card p-4 p-md-5 mb-4">
+            <h2 class="section-title">CTF Achievements</h2>
 
-        <section id="education">
+            <div class="year-block">
+                <div class="year-label">2026</div>
 
-            <h2 class="mb-3">Education &amp; Training</h2>
-
-            <div class="education-item">
-                <div class="fw-medium">
-                    <a href="https://hamkke.org/archives/business/52926"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        IT 꿈나무 성장지원 사업
-                        <i class="bi bi-box-arrow-up-right small ms-1"></i>
-                    </a>
+                <div class="achievement-item">
+                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                        <div>
+                            <div class="achievement-name">Whitehat 2026</div>
+                            <div class="achievement-team">Team Seouligo</div>
+                        </div>
+                        <div class="achievement-meta">
+                            <div class="date-text">11/30</div>
+                            <span class="rank-badge">6th</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="small text-secondary">
-                    2026.06.27 – 2026.11.08
+
+                <div class="achievement-item">
+                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                        <div>
+                            <div class="achievement-name">Cyber Guardians CMX 2026</div>
+                            <div class="achievement-team">Team Seouligo</div>
+                        </div>
+                        <div class="achievement-meta">
+                            <div class="date-text">10/25</div>
+                            <span class="rank-badge">10th</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-item">
+                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                        <div>
+                            <div class="achievement-name">CossCTF</div>
+                            <div class="achievement-team">Team 서울아이고</div>
+                        </div>
+                        <div class="achievement-meta">
+                            <div class="date-text">09/10</div>
+                            <span class="rank-badge">9th</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="education-item">
-                <div class="fw-medium">
-                    32nd Hacking Camp
-                </div>
-                <div class="small text-secondary">
-                    2026.02.21 – 2026.02.22
+            <div class="year-block">
+                <div class="year-label">2025</div>
+
+                <div class="achievement-item">
+                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                        <div>
+                            <div class="achievement-name">CyberGuardians 2025</div>
+                            <div class="achievement-team">Team R.I.A.M</div>
+                        </div>
+                        <div class="achievement-meta">
+                            <span class="rank-badge">10th</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-
-            <div class="education-item">
-                <div class="fw-medium">
-                    Skills2Work Seoul
-                </div>
-                <div class="small text-secondary">
-                    2026.01.12 – 2026.01.21
-                </div>
-            </div>
-
         </section>
 
-        <hr>
+        <section class="section-card p-4 p-md-5 mb-4">
+            <h2 class="section-title">Education &amp; Training</h2>
 
-        <footer class="text-center">
-            <p class="mb-0">
-                &copy; 2026 Hyunwoo Kim. All rights reserved.
-            </p>
+            <div class="education-item">
+                <a class="education-link" href="https://blog.naver.com/hamkkeorg/224471575289" target="_blank" rel="noopener noreferrer">
+                    IT 꿈나무 성장지원 사업
+                    <i class="bi bi-box-arrow-up-right small ms-1"></i>
+                </a>
+                <div class="education-date">2026.06.27 – 2026.11.08</div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-title">32nd Hacking Camp</div>
+                <div class="education-date">2026.02.21 – 2026.02.22</div>
+            </div>
+
+            <div class="education-item">
+                <div class="education-title">Skills2Work Seoul</div>
+                <div class="education-date">2026.01.12 – 2026.01.21</div>
+            </div>
+        </section>
+
+        <footer class="text-center py-2">
+            <p class="footer-text mb-0">&copy; 2026 Hyunwoo Kim. All rights reserved.</p>
         </footer>
 
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
 </body>
 </html>
